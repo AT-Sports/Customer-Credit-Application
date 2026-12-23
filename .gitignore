@@ -1,0 +1,12 @@
+node_modules
+.next
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+.vercel
+.local-dropbox
+# Never commit key files, with or without the leading dot
+env
+*.env

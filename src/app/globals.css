@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+/*
+ * AT Sports brand palette. Tailwind's default colors are cleared so only these
+ * tokens (plus white/transparent and the functional error red) can be used.
+ * Each token is also exposed as a CSS variable, e.g. var(--color-modern-blue).
+ */
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+
+  --color-charcoal: #202528;        /* body text, header/footer background */
+  --color-modern-blue: #327ea8;     /* primary buttons, links, focus, selection, progress */
+  --color-deep-navy: #233354;       /* section headers, primary hover, email band */
+  --color-steel-blue: #5d6f7a;      /* secondary/helper/placeholder text, icons */
+  --color-light-blue-gray: #b9c4cb; /* input borders, dividers, disabled, dropzone */
+  --color-off-white: #f5f6f6;       /* page background, text on dark surfaces */
+
+  /* Functional only — validation messages and invalid borders. Not a brand color. */
+  --color-error: #b42318;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Leave room for the sticky header when jumping to a section or error. */
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-off-white);
+    color: var(--color-charcoal);
+  }
+
+  ::placeholder {
+    color: var(--color-steel-blue);
+    opacity: 1;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-modern-blue);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  /* Shared look for text inputs, selects and textareas. 16px text prevents iOS zoom-on-focus. */
+  .field-input {
+    @apply block w-full min-h-12 rounded-lg border-[1.5px] border-light-blue-gray bg-white px-3.5 py-2.5 text-base text-charcoal transition-colors;
+    @apply hover:border-steel-blue focus:border-modern-blue focus:outline-none focus-visible:outline-none focus:ring-3 focus:ring-modern-blue/30;
+    @apply disabled:cursor-not-allowed disabled:bg-off-white disabled:text-steel-blue;
+  }
+  .field-input[aria-invalid="true"] {
+    @apply border-error focus:border-error focus:ring-error/25;
+  }
+  select.field-input {
+    @apply appearance-none bg-no-repeat pr-10;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none' stroke='%235d6f7a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 7.5l5 5 5-5'/%3E%3C/svg%3E");
+    background-position: right 0.75rem center;
+  }
+}
