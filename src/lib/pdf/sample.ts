@@ -40,7 +40,7 @@ export function sampleProps() {
     company: "Example Court Builders LLC", tradeNames: "Example Courts", street: "100 Sample Road", poBox: "",
     city: "Atlanta", state: "GA", zip: "30303", contactName: "Jordan Sample", phone: "(555) 555-0100", fax: "", email: "jordan@example.com",
     organizationType: "LLC", ein: "00-1234567", duns: "", yearEstablished: "2014",
-    owner1: { name: "Jordan Sample", title: "Managing Member" }, owner2: { name: "", title: "" },
+    owner1: { name: "Jordan Sample", title: "Managing Member" }, extraOwners: [{ name: "Casey Sample", title: "Member" }, { name: "Riley Sample", title: "Officer" }],
     taxStatus: "Non-Taxable", taxFileCount: 1, poRequired: "Yes", authorizedBuyers: "Jordan Sample, Casey Sample",
     courts: { Tennis: "12", Pickleball: "30", Basketball: "4", Other: "" }, creditAmount: "25,000",
     bankName: "Sample Bank", bankAddress: "1 Bank Plaza, Atlanta, GA 30303", bankPhone: "(555) 555-0120", bankFax: "", bankAccount: "000123456789", bankOfficer: "",

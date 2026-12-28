@@ -32,6 +32,7 @@ import {
   TextField,
 } from "./fields";
 import { AttachmentsField, type PickedFile } from "./AttachmentsField";
+import { OwnersField } from "./OwnersField";
 import { SectionCard } from "./SectionCard";
 import { LAST_STEP, SECTIONS } from "./sections";
 import { StepProgress, type StepStatus } from "./StepProgress";
@@ -325,15 +326,7 @@ export function CreditForm({ turnstileSiteKey }: { turnstileSiteKey?: string | n
               <TextField name="yearEstablished" label="Year established" inputMode="numeric" autoComplete="off" placeholder="YYYY" required />
             </div>
             <div className="border-t border-light-blue-gray pt-6">
-              <fieldset className="space-y-5">
-                <legend className="text-base font-bold text-deep-navy">Owners, Partners or Officers</legend>
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <TextField name="owner1.name" label="Name" autoComplete="off" required />
-                  <TextField name="owner1.title" label="Title" autoComplete="off" required />
-                  <TextField name="owner2.name" label="Second name" autoComplete="off" />
-                  <TextField name="owner2.title" label="Second title" autoComplete="off" />
-                </div>
-              </fieldset>
+              <OwnersField disabled={submission.busy} />
             </div>
           </SectionCard>
           <SectionCard section={section("tax")} hidden={step !== stepIndex("tax")}>

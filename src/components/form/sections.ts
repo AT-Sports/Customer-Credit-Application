@@ -20,7 +20,7 @@ export const SECTIONS: SectionMeta[] = [
     short: "Company",
     fields: [
       "company", "tradeNames", "street", "poBox", "city", "state", "zip", "contactName", "phone", "fax", "email",
-      "organizationType", "ein", "duns", "yearEstablished", "owner1", "owner2",
+      "organizationType", "ein", "duns", "yearEstablished", "owner1", "extraOwners",
     ],
   },
   {

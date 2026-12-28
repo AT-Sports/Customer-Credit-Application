@@ -225,6 +225,11 @@ function maskNumber(value: string): string {
   return `ending in ${value.replace(/\D/g, "").slice(-4)}`;
 }
 
+/** Two per line. */
+function pairs<T>(items: T[]): T[][] {
+  return items.flatMap((_, i) => (i % 2 ? [] : [items.slice(i, i + 2)]));
+}
+
 type Signer = CreditData["signer1"];
 
 function SignatureBlock({ heading, signer, date, withTitle }: { heading: string; signer: Signer; date: string; withTitle?: boolean }) {
@@ -305,14 +310,13 @@ export function CreditApplicationPdf({ data, submissionId, submittedAt, attachme
               <Field label="DUNS #" value={data.duns} width="33%" />
               <Field label="Year business established" value={data.yearEstablished} width="33%" />
             </Row>
-            <Row>
-              <Field label="Owner, partner or officer" value={`${data.owner1.name}, ${data.owner1.title}`} width="50%" />
-              <Field
-                label="Owner, partner or officer"
-                value={[data.owner2.name, data.owner2.title].filter(Boolean).join(", ")}
-                width="50%"
-              />
-            </Row>
+            {pairs([data.owner1, ...data.extraOwners]).map((pair, i) => (
+              <Row key={i}>
+                {pair.map((o, n) => (
+                  <Field key={n} label="Owner, partner or officer" value={`${o.name}, ${o.title}`} width="50%" />
+                ))}
+              </Row>
+            ))}
           </View>
         </Section>
 

@@ -48,6 +48,9 @@ const signer = z.object({
     .default(""),
 });
 
+/** Owners, partners or officers beyond the first. */
+export const MAX_EXTRA_OWNERS = 9;
+
 const baseSchema = z.object({
   // 1. Company
   company: text("Company name", 100),
@@ -80,7 +83,16 @@ const baseSchema = z.object({
     .regex(/^\d{4}$/, { error: "Enter a 4-digit year" })
     .refine((v) => Number(v) >= 1700 && Number(v) <= new Date().getFullYear() + 1, { error: "Enter a valid year" }),
   owner1: z.object({ name: text("Name", 120), title: text("Title", 120) }),
-  owner2: z.object({ name: optionalText("Name", 120), title: optionalText("Title", 120) }),
+  extraOwners: z
+    .array(
+      z
+        .object({ name: optionalText("Name", 120), title: optionalText("Title", 120) })
+        // A row that was added but left blank is fine: it's dropped below.
+        .refine((o) => Boolean(o.name) || !o.title, { path: ["name"], error: "Name is required" })
+        .refine((o) => Boolean(o.title) || !o.name, { path: ["title"], error: "Title is required" }),
+    )
+    .max(MAX_EXTRA_OWNERS)
+    .default([]),
 
   // 3. Tax status and ordering
   taxStatus: choice(TAX_STATUSES, "Select Taxable or Non-Taxable"),
@@ -154,11 +166,6 @@ let schema = baseSchema
     ...always,
     path: ["authorizedBuyers"],
     error: "List the name(s) authorized to order",
-  })
-  .refine((v) => Boolean(v?.owner2?.name) || !v?.owner2?.title, {
-    ...always,
-    path: ["owner2", "name"],
-    error: "Enter the name that goes with this title",
   });
 
 for (const key of Object.keys(SIGNERS) as SignerKey[]) {
@@ -177,6 +184,7 @@ const blankSigner = () => ({ printedName: "", title: "", signature: "" });
 export const creditSchema = schema.transform((v) => ({
   ...v,
   authorizedBuyers: v.poRequired === "Yes" ? v.authorizedBuyers : "",
+  extraOwners: v.extraOwners.filter((o) => o.name),
   addGuaranty: guarantyIncluded(v),
   signer2: SIGNERS.signer2.on(v) ? v.signer2 : blankSigner(),
   guarantor1: SIGNERS.guarantor1.on(v) ? v.guarantor1 : blankSigner(),
@@ -203,7 +211,7 @@ export function emptyFormValues(): CreditFormValues {
     company: "", tradeNames: "", street: "", poBox: "", city: "", state: "", zip: "",
     contactName: "", phone: "", fax: "", email: "",
     organizationType: "", ein: "", duns: "", yearEstablished: "",
-    owner1: { name: "", title: "" }, owner2: { name: "", title: "" },
+    owner1: { name: "", title: "" }, extraOwners: [],
     taxStatus: "", taxFileCount: 0, poRequired: "", authorizedBuyers: "",
     courts: { Tennis: "", Pickleball: "", Basketball: "", Other: "" }, creditAmount: "",
     bankName: "", bankAddress: "", bankPhone: "", bankFax: "", bankAccount: "", bankOfficer: "",
