@@ -246,9 +246,6 @@ export function CreditForm({ turnstileSiteKey }: { turnstileSiteKey?: string | n
               <span className="font-semibold">Have ready:</span> Federal Tax ID, bank details, three trade references and,
               if you’re tax exempt, your state tax exempt form.
             </p>
-            <p className="mt-1.5 text-xs text-steel-blue">
-              <span aria-hidden="true" className="font-semibold text-modern-blue">*</span> Required fields
-            </p>
           </div>
           <button
             type="button"
@@ -321,16 +318,15 @@ export function CreditForm({ turnstileSiteKey }: { turnstileSiteKey?: string | n
               <TextField name="phone" label="Company phone" type="tel" inputMode="tel" placeholder="(555) 555-5555" autoComplete="tel" required />
               <TextField name="fax" label="Company fax" type="tel" inputMode="tel" placeholder="(555) 555-5555" autoComplete="off" />
             </div>
-            <div className="space-y-6 border-t border-light-blue-gray pt-6">
-              <h3 className="text-lg font-bold text-charcoal">Organization details</h3>
-              <RadioGroupField name="organizationType" legend="Organization type" options={ORGANIZATION_TYPES} columns={3} stack required />
-              <div className="grid items-end gap-5 sm:grid-cols-3">
-                <TextField name="ein" label="Federal Tax ID" hint="Not a Social Security number." inputMode="numeric" autoComplete="off" placeholder="12-3456789" required />
-                <TextField name="duns" label="DUNS number" inputMode="numeric" autoComplete="off" />
-                <TextField name="yearEstablished" label="Year established" inputMode="numeric" autoComplete="off" placeholder="YYYY" required />
-              </div>
+            <RadioGroupField name="organizationType" legend="Organization type" options={ORGANIZATION_TYPES} columns={3} stack required />
+            <div className="grid items-end gap-5 sm:grid-cols-3">
+              <TextField name="ein" label="Federal Tax ID" hint="Not a Social Security number." inputMode="numeric" autoComplete="off" placeholder="12-3456789" required />
+              <TextField name="duns" label="DUNS number" inputMode="numeric" autoComplete="off" />
+              <TextField name="yearEstablished" label="Year established" inputMode="numeric" autoComplete="off" placeholder="YYYY" required />
+            </div>
+            <div className="border-t border-light-blue-gray pt-6">
               <fieldset className="space-y-5">
-                <legend className="text-base font-bold text-deep-navy">Owners, partners or officers</legend>
+                <legend className="text-base font-bold text-deep-navy">Owners, Partners or Officers</legend>
                 <div className="grid gap-5 sm:grid-cols-2">
                   <TextField name="owner1.name" label="Name" autoComplete="off" required />
                   <TextField name="owner1.title" label="Title" autoComplete="off" required />

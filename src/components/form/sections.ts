@@ -7,7 +7,7 @@ export type SectionMeta = {
   /** Compact label for the progress indicator. */
   short: string;
   /** One-line intro shown under the step title. */
-  description: string;
+  description?: string;
   /** Top-level form keys owned by this step (validation on Next, errors, completion). */
   fields: (keyof CreditFormValues)[];
 };
@@ -18,7 +18,6 @@ export const SECTIONS: SectionMeta[] = [
     number: 1,
     title: "Company Information",
     short: "Company",
-    description: "Tell us about the company applying for credit and who owns or runs it.",
     fields: [
       "company", "tradeNames", "street", "poBox", "city", "state", "zip", "contactName", "phone", "fax", "email",
       "organizationType", "ein", "duns", "yearEstablished", "owner1", "owner2",
