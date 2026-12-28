@@ -1,6 +1,6 @@
 import "server-only";
 import { Dropbox, DropboxResponseError } from "dropbox";
-import { env } from "@/lib/server/env";
+import { env, refreshTokenHint } from "@/lib/server/env";
 import type { Storage, StoredFile } from "./types";
 
 const UPLOAD_LINK_SECONDS = 4 * 60 * 60; // Dropbox maximum
@@ -33,6 +33,9 @@ function client(): Promise<Dropbox> {
     return base;
   })().catch((error) => {
     clientPromise = null; // retry on the next request
+    if (/invalid_grant/.test(JSON.stringify((error as { error?: unknown })?.error ?? ""))) {
+      console.error(`[dropbox] DROPBOX_REFRESH_TOKEN was rejected: ${refreshTokenHint()}.`);
+    }
     throw error;
   });
   return clientPromise;
