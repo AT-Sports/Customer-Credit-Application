@@ -76,3 +76,7 @@ The app uses a **scoped Dropbox app** with a **refresh token**, so it keeps work
 **Links:** the email links to the folder on dropbox.com, never a public shared link. Only people who already have access to the folder can open it.
 
 **Changing the Dropbox account:** if the person who authorized the app leaves or loses access to the folder, run `npm run dropbox:token` again as someone else and update `DROPBOX_REFRESH_TOKEN` everywhere.
+
+## Review copy
+
+`review/index.html` is a click-through copy with sample answers for leadership. It sends nothing. It is hosted by its own Vercel project (Root Directory `review`), which can be deleted once the review is done.
