@@ -119,7 +119,7 @@ export function AttachmentsField({ files, onChange, disabled, error }: Props) {
   return (
     <div>
       <p id={`${id}-label`} className="text-base font-semibold text-charcoal">
-        State tax exempt form
+        State tax exempt forms
         <RequiredMark required />
       </p>
       <p id={`${id}-hint`} className="mt-1 text-sm text-steel-blue">
@@ -193,7 +193,7 @@ export function AttachmentsField({ files, onChange, disabled, error }: Props) {
           ) : (
             <>
               <span className="inline-flex min-h-11 items-center rounded-md bg-modern-blue px-5 font-bold text-white">
-                Upload tax exempt form
+                Upload tax exempt forms
               </span>
               <span className="mt-2 hidden text-center text-sm font-normal text-steel-blue sm:block">or drag files here</span>
             </>

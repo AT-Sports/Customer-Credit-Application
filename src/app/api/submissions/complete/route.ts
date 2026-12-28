@@ -4,9 +4,9 @@
  * make a folder link, and return the PDF so the customer can keep a copy.
  */
 import { after } from "next/server";
-import { attachmentKind, TAX_FILE_PREFIX } from "@/lib/attachments";
+import { attachmentKind, taxFilePrefix } from "@/lib/attachments";
 import { sendCustomerCopy, sendNotification } from "@/lib/email/notify";
-import { renderCreditApplicationPdf, creditApplicationFileName } from "@/lib/pdf/render";
+import { creditApplicationFileName, isApplicationPdf, renderCreditApplicationPdf } from "@/lib/pdf/render";
 import { creditSchema } from "@/lib/schema";
 import { errorResponse, json } from "@/lib/server/http";
 import { clientIp, rateLimit } from "@/lib/server/rate-limit";
@@ -17,8 +17,6 @@ import type { SubmissionToken } from "@/lib/server/submission-token";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
-
-const PDF_PREFIX = "Credit Application - ";
 
 export async function POST(request: Request) {
   const limit = rateLimit(`complete:${clientIp(request)}`, 10, 10 * 60 * 1000);
@@ -47,22 +45,23 @@ export async function POST(request: Request) {
     const storage = getStorage();
     assertInsideRoot(session.folder, storage.root);
 
+    // The folder may hold this company's earlier applications: only look at files with this reference number.
     const stored = await storage.listFiles(session.folder);
-    const alreadyDone = stored.some((f) => f.name.startsWith(PDF_PREFIX));
+    const alreadyDone = stored.some((f) => isApplicationPdf(f.name, session.sid));
     const attachments = stored
-      .filter((f) => data.taxStatus === "Non-Taxable" && f.name.startsWith(TAX_FILE_PREFIX))
+      .filter((f) => data.taxStatus === "Tax Exempt" && f.name.startsWith(taxFilePrefix(session.sid)))
       .map((f) => ({ name: f.name, kind: attachmentKind(f.name) ?? ("document" as const) }));
 
     // The browser says a form was attached; check that it really arrived.
-    if (data.taxStatus === "Non-Taxable" && attachments.length === 0) {
-      return errorResponse("We didn’t receive your state tax exempt form. Please attach it again and resubmit.", 422);
+    if (data.taxStatus === "Tax Exempt" && attachments.length === 0) {
+      return errorResponse("We didn’t receive your state tax exempt forms. Please attach them again and resubmit.", 422);
     }
 
     const submittedAt = new Date();
     const pdfProps = { data, submissionId: session.sid, submittedAt, attachments, ip: clientIp(request) };
     // The applicant's copy hides most of the tax ID and account number: it may sit in a shared Downloads folder.
     const customerPdf = await renderCreditApplicationPdf({ ...pdfProps, masked: true });
-    const pdfFileName = creditApplicationFileName(data.company, submittedAt);
+    const pdfFileName = creditApplicationFileName(data.company, session.sid);
 
     if (!alreadyDone) {
       // A repeated request (double click, retry) doesn't save a second PDF.

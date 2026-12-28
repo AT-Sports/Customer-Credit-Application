@@ -9,7 +9,7 @@ import { emptyFormValues, type CreditData, type CreditFormValues } from "@/lib/s
  * signatures, consents, the tax ID or the bank account number) and restores them on the next visit, so a dropped connection or
  * closed tab doesn't lose their work.
  */
-const STORAGE_KEY = "atsports-credit-application:v1";
+const STORAGE_KEY = "atsports-credit-application:v2";
 const SAVE_DELAY_MS = 500;
 /** Drafts older than this are ignored. */
 const MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;

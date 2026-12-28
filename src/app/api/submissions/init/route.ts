@@ -3,17 +3,15 @@
  * folders, and return one temporary upload link per file. The browser then
  * uploads straight to Dropbox, so files never pass through Vercel.
  */
-import { checkAttachment, formatBytes, MAX_FILE_BYTES, TAX_FILE_PREFIX } from "@/lib/attachments";
-import { FORM_TITLE } from "@/lib/brand";
-import { isoDateInNewYork } from "@/lib/format";
+import { checkAttachment, formatBytes, MAX_FILE_BYTES, taxFilePrefix } from "@/lib/attachments";
 import { sanitizeName } from "@/lib/names";
 import { errorResponse, json } from "@/lib/server/http";
-import { newSubmissionId, shortIdOf } from "@/lib/server/ids";
+import { newSubmissionId } from "@/lib/server/ids";
 import { clientIp, rateLimit } from "@/lib/server/rate-limit";
 import type { SubmissionToken } from "@/lib/server/submission-token";
 import { signToken, verifyToken } from "@/lib/server/token";
 import { turnstileEnabled, verifyTurnstile } from "@/lib/server/turnstile";
-import { assertInsideRoot, getStorage, joinPath, submissionFolderName, uniqueFileNames } from "@/lib/storage";
+import { assertInsideRoot, getStorage, joinPath, uniqueFileNames } from "@/lib/storage";
 import { initRequestSchema, type InitResponse } from "@/lib/submission-api";
 
 export const runtime = "nodejs";
@@ -59,18 +57,15 @@ export async function POST(request: Request) {
       submissionId = reuse.sid;
       folder = reuse.folder;
     } else {
-      const now = new Date();
-      submissionId = newSubmissionId(now);
+      submissionId = newSubmissionId(new Date());
       const root = await storage.ensureFolder(storage.root);
-      const companyFolder = await storage.ensureFolder(joinPath(root, sanitizeName(company)));
-      folder = await storage.ensureFolder(
-        joinPath(companyFolder, submissionFolderName(isoDateInNewYork(now), FORM_TITLE, shortIdOf(submissionId))),
-      );
+      // Everything for a company goes straight into its folder, including later applications.
+      folder = await storage.ensureFolder(joinPath(root, sanitizeName(company)));
     }
     assertInsideRoot(folder, storage.root);
 
-    const taken = reuse ? (await storage.listFiles(folder)).map((f) => f.name) : [];
-    const names = uniqueFileNames(files.map((f) => `${TAX_FILE_PREFIX}${f.name}`), taken);
+    const taken = (await storage.listFiles(folder)).map((f) => f.name);
+    const names = uniqueFileNames(files.map((f) => `${taxFilePrefix(submissionId)}${f.name}`), taken);
 
     const uploads = await mapLimit(files, 5, async (f, i) => {
       const target = joinPath(folder, names[i]);

@@ -13,11 +13,6 @@ export function assertInsideRoot(path: string, root: string): void {
   }
 }
 
-/** "2026-09-22_Riverside Park Tennis Center_7K3Q" */
-export function submissionFolderName(isoDate: string, projectName: string, shortId: string): string {
-  return sanitizeName(`${isoDate}_${sanitizeName(projectName, 60)}_${shortId}`, 100);
-}
-
 /** Sanitize a file name, keeping its extension. */
 export function sanitizeFileName(name: string): string {
   const dot = name.lastIndexOf(".");

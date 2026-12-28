@@ -33,7 +33,7 @@ export function Confirmation({
     ["Company", data.company],
     ["Contact", data.contactName],
     ["Tax status", data.taxStatus],
-    ...(data.taxStatus === "Non-Taxable"
+    ...(data.taxStatus === "Tax Exempt"
       ? ([["Tax form", result.attachmentCount === 1 ? "1 file received" : `${result.attachmentCount} files received`]] as [string, string][])
       : []),
     ["Terms", PAYMENT_TERMS],

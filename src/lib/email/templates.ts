@@ -46,7 +46,7 @@ export function notificationEmail(input: NotificationInput): EmailContent {
     ["Location", `${data.city}, ${data.state}`],
     ["Organization", data.organizationType],
     ["Credit requested", `${amount}, ${PAYMENT_TERMS}`],
-    ["Tax status", data.taxStatus === "Non-Taxable" ? `Non-Taxable, tax exempt form attached (${files})` : data.taxStatus],
+    ["Tax status", data.taxStatus === "Tax Exempt" ? `Tax Exempt (${files} attached)` : data.taxStatus],
     ["Personal guaranty", data.addGuaranty ? "Signed" : "Not included"],
   ];
 

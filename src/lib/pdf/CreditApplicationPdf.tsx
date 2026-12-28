@@ -324,7 +324,7 @@ export function CreditApplicationPdf({ data, submissionId, submittedAt, attachme
           <Choices label="Tax status" options={TAX_STATUSES} selected={data.taxStatus} />
           {attachments.length > 0 && (
             <View style={s.choiceRow}>
-              <Text style={s.choiceLabel}>State tax exempt form</Text>
+              <Text style={s.choiceLabel}>State tax exempt forms</Text>
               <View style={{ flex: 1 }}>
                 {attachments.map((a) => (
                   <Text key={a.name} style={s.value}>{a.name}</Text>
@@ -332,7 +332,7 @@ export function CreditApplicationPdf({ data, submissionId, submittedAt, attachme
               </View>
             </View>
           )}
-          <Choices label="P.O. number required" options={YES_NO} selected={data.poRequired} />
+          <Choices label="P.O. number required?" options={YES_NO} selected={data.poRequired} />
           <View style={{ marginTop: 7 }}>
             {data.poRequired === "Yes" && (
               <Row>
@@ -355,7 +355,7 @@ export function CreditApplicationPdf({ data, submissionId, submittedAt, attachme
         <Section number={3} title="Banking Information">
           <Row>
             <Field label="Name of bank" value={data.bankName} width="50%" />
-            <Field label="Address" value={data.bankAddress} width="50%" />
+            <Field label="Address" value={`${data.bankAddress}, ${data.bankCity}, ${data.bankState} ${data.bankZip}`} width="50%" />
           </Row>
           <Row>
             <Field label="Account #" value={secret(data.bankAccount)} width="50%" />
@@ -373,7 +373,7 @@ export function CreditApplicationPdf({ data, submissionId, submittedAt, attachme
             <View key={i} wrap={false} style={{ marginBottom: 4 }}>
               <Row>
                 <Field label={`${i + 1}. Name`} value={r.name} width="50%" />
-                <Field label="Address" value={r.address} width="50%" />
+                <Field label="Address" value={`${r.address}, ${r.city}, ${r.state} ${r.zip}`} width="50%" />
               </Row>
               <Row>
                 <Field label="Phone" value={r.phone} width="50%" />

@@ -28,10 +28,16 @@ const optionalPhone = (label: string) =>
 /** Optional whole number of courts. */
 const courtCount = z.string().trim().regex(/^\d{0,5}$/, { error: "Enter a whole number" }).default("");
 
+const stateCode = choice(US_STATES.map((s) => s.code) as unknown as readonly [string, ...string[]], "Select a state");
+const zipCode = z.string().trim().regex(/^\d{5}(-\d{4})?$/, { error: "Enter a 5-digit ZIP code" });
+
 const reference = (n: number) =>
   z.object({
     name: text(`Reference ${n} name`, 120),
     address: text(`Reference ${n} address`, 250),
+    city: text(`Reference ${n} city`, 100),
+    state: stateCode,
+    zip: zipCode,
     phone: phone(`Reference ${n} phone`),
     fax: optionalPhone(`Reference ${n} fax`),
   });
@@ -58,8 +64,8 @@ const baseSchema = z.object({
   street: text("Street address", 200),
   poBox: optionalText("P.O. Box", 40),
   city: text("City", 100),
-  state: choice(US_STATES.map((s) => s.code) as unknown as readonly [string, ...string[]], "Select a state"),
-  zip: z.string().trim().regex(/^\d{5}(-\d{4})?$/, { error: "Enter a 5-digit ZIP code" }),
+  state: stateCode,
+  zip: zipCode,
   contactName: text("Account contact", 120),
   phone: phone("Company phone"),
   fax: optionalPhone("Company fax"),
@@ -95,7 +101,7 @@ const baseSchema = z.object({
     .default([]),
 
   // 3. Tax status and ordering
-  taxStatus: choice(TAX_STATUSES, "Select Taxable or Non-Taxable"),
+  taxStatus: choice(TAX_STATUSES, "Select Taxable or Tax Exempt"),
   /** How many tax exempt files are attached. The server also counts the files it received. */
   taxFileCount: z.number().int().min(0).default(0),
   poRequired: choice(YES_NO, "Select Yes or No"),
@@ -110,6 +116,9 @@ const baseSchema = z.object({
   // 4. Bank
   bankName: text("Name of bank", 120),
   bankAddress: text("Bank address", 250),
+  bankCity: text("Bank city", 100),
+  bankState: stateCode,
+  bankZip: zipCode,
   bankPhone: phone("Bank phone"),
   bankFax: optionalPhone("Bank fax"),
   bankAccount: z.string().trim().regex(/^[\d\s-]{4,34}$/, { error: "Enter the account number (digits only)" }),
@@ -157,10 +166,10 @@ type SignerKey = keyof typeof SIGNERS;
 const always = { when: () => true };
 
 let schema = baseSchema
-  .refine((v) => v?.taxStatus !== "Non-Taxable" || (v?.taxFileCount ?? 0) > 0, {
+  .refine((v) => v?.taxStatus !== "Tax Exempt" || (v?.taxFileCount ?? 0) > 0, {
     ...always,
     path: ["taxFileCount"],
-    error: "Attach your state tax exempt form",
+    error: "Attach your state tax exempt forms",
   })
   .refine((v) => v?.poRequired !== "Yes" || Boolean(v?.authorizedBuyers), {
     ...always,
@@ -206,7 +215,7 @@ type FormShape<T> = {
 export type CreditFormValues = FormShape<z.input<typeof baseSchema>>;
 
 export function emptyFormValues(): CreditFormValues {
-  const ref = () => ({ name: "", address: "", phone: "", fax: "" });
+  const ref = () => ({ name: "", address: "", city: "", state: "", zip: "", phone: "", fax: "" });
   return {
     company: "", tradeNames: "", street: "", poBox: "", city: "", state: "", zip: "",
     contactName: "", phone: "", fax: "", email: "",
@@ -214,7 +223,7 @@ export function emptyFormValues(): CreditFormValues {
     owner1: { name: "", title: "" }, extraOwners: [],
     taxStatus: "", taxFileCount: 0, poRequired: "", authorizedBuyers: "",
     courts: { Tennis: "", Pickleball: "", Basketball: "", Other: "" }, creditAmount: "",
-    bankName: "", bankAddress: "", bankPhone: "", bankFax: "", bankAccount: "", bankOfficer: "",
+    bankName: "", bankAddress: "", bankCity: "", bankState: "", bankZip: "", bankPhone: "", bankFax: "", bankAccount: "", bankOfficer: "",
     reference1: ref(), reference2: ref(), reference3: ref(),
     agreeTerms: false, agreeEsign: false,
     signer1: blankSigner(), hasSigner2: false, signer2: blankSigner(),

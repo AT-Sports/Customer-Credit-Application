@@ -20,4 +20,4 @@ export function getStorage(): Storage {
 }
 
 export type { Storage, StoredFile } from "./types";
-export { assertInsideRoot, joinPath, submissionFolderName, uniqueFileNames } from "./paths";
+export { assertInsideRoot, joinPath, uniqueFileNames } from "./paths";

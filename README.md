@@ -1,15 +1,15 @@
 # AT Sports Credit Application
 
-Online version of the AT Sports Credit Application PDF. Applicants fill in five steps, upload their state tax exempt form if they are Non-Taxable, sign on screen and submit. Each submission:
+Online version of the AT Sports Credit Application PDF. Applicants fill in five steps, upload their state tax exempt forms if they are tax exempt, sign on screen and submit. Each submission:
 
-1. saves the signed PDF and any tax exempt files to Dropbox, in a folder named after the company, and
+1. saves the signed PDF and any tax exempt files to Dropbox, in a folder named after the company (later applications from the same company go in the same folder; each file name carries its reference number), and
 2. emails **credit@atsports.com** a short summary with a link to that folder.
 
 Built from the Product Issue Report (same look, upload and signature code): Next.js, Tailwind, react-hook-form + zod, @react-pdf/renderer, Dropbox, Resend, hosted on Vercel.
 
 ## Rules built in
 
-- **Non-Taxable** requires at least one tax exempt file (PDF, Word or photo; 10 files, 25 MB each). The server checks that the file arrived.
+- **Tax Exempt** requires at least one tax exempt file (PDF, Word or photo; 10 files, 25 MB each). The server checks that the file arrived.
 - **LLC** requires a personal guaranty. Other companies can add one.
 - P.O. number required = Yes asks for the names authorized to order.
 - Signatures are dated by the server, with the time and IP address printed on the PDF.

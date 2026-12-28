@@ -35,15 +35,15 @@ function scribble(): string {
 
 export function sampleProps() {
   const signature = scribble();
-  const ref = (n: number) => ({ name: `Sample Supplier ${n}`, address: `${n}00 Market St, Atlanta, GA 30303`, phone: "(555) 555-0110", fax: "" });
+  const ref = (n: number) => ({ name: `Sample Supplier ${n}`, address: `${n}00 Market St`, city: "Atlanta", state: "GA", zip: "30303", phone: "(555) 555-0110", fax: "" });
   const data: CreditData = {
     company: "Example Court Builders LLC", tradeNames: "Example Courts", street: "100 Sample Road", poBox: "",
     city: "Atlanta", state: "GA", zip: "30303", contactName: "Jordan Sample", phone: "(555) 555-0100", fax: "", email: "jordan@example.com",
     organizationType: "LLC", ein: "00-1234567", duns: "", yearEstablished: "2014",
     owner1: { name: "Jordan Sample", title: "Managing Member" }, extraOwners: [{ name: "Casey Sample", title: "Member" }, { name: "Riley Sample", title: "Officer" }],
-    taxStatus: "Non-Taxable", taxFileCount: 1, poRequired: "Yes", authorizedBuyers: "Jordan Sample, Casey Sample",
+    taxStatus: "Tax Exempt", taxFileCount: 1, poRequired: "Yes", authorizedBuyers: "Jordan Sample, Casey Sample",
     courts: { Tennis: "12", Pickleball: "30", Basketball: "4", Other: "" }, creditAmount: "25,000",
-    bankName: "Sample Bank", bankAddress: "1 Bank Plaza, Atlanta, GA 30303", bankPhone: "(555) 555-0120", bankFax: "", bankAccount: "000123456789", bankOfficer: "",
+    bankName: "Sample Bank", bankAddress: "1 Bank Plaza", bankCity: "Atlanta", bankState: "GA", bankZip: "30303", bankPhone: "(555) 555-0120", bankFax: "", bankAccount: "000123456789", bankOfficer: "",
     reference1: ref(1), reference2: ref(2), reference3: ref(3),
     agreeTerms: true, agreeEsign: true,
     signer1: { printedName: "Jordan Sample", title: "Managing Member", signature }, hasSigner2: false,
@@ -55,7 +55,7 @@ export function sampleProps() {
     data,
     submissionId: "CR-20261222-7K3Q",
     submittedAt: new Date("2026-12-22T20:58:00Z"),
-    attachments: [{ name: "Tax Exempt Form - GA-ST5.pdf", kind: "document" as const }],
+    attachments: [{ name: "Tax Exempt Form - CR-20261222-7K3Q - GA-ST5.pdf", kind: "document" as const }],
     ip: "203.0.113.10",
   };
 }

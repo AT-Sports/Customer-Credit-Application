@@ -106,9 +106,9 @@ export function CreditForm({ turnstileSiteKey }: { turnstileSiteKey?: string | n
 
   const llc = guarantyRequired(values);
   const withGuaranty = guarantyIncluded(values);
-  const nonTaxable = values.taxStatus === "Non-Taxable";
+  const taxExempt = values.taxStatus === "Tax Exempt";
   // Files only count while the company is tax exempt.
-  const taxFiles = nonTaxable ? attachments : NO_FILES;
+  const taxFiles = taxExempt ? attachments : NO_FILES;
   const submission = useSubmission(taxFiles, setAttachments);
 
   // Let the shared schema see how many tax exempt files are attached.
@@ -245,7 +245,7 @@ export function CreditForm({ turnstileSiteKey }: { turnstileSiteKey?: string | n
             </p>
             <p className="mt-1.5 text-sm text-charcoal">
               <span className="font-semibold">Have ready:</span> Federal Tax ID, bank details, three trade references and,
-              if you’re tax exempt, your state tax exempt form.
+              if you’re tax exempt, your state tax exempt forms.
             </p>
           </div>
           <button
@@ -331,7 +331,7 @@ export function CreditForm({ turnstileSiteKey }: { turnstileSiteKey?: string | n
           </SectionCard>
           <SectionCard section={section("tax")} hidden={step !== stepIndex("tax")}>
             <RadioGroupField name="taxStatus" legend="Tax status" hint={TAX_NOTE} options={TAX_STATUSES} className="sm:max-w-md" required />
-            {nonTaxable && (
+            {taxExempt && (
               <div className="rounded-lg border-l-4 border-modern-blue bg-off-white p-4 sm:p-5">
                 <AttachmentsField
                   files={attachments}
@@ -341,15 +341,20 @@ export function CreditForm({ turnstileSiteKey }: { turnstileSiteKey?: string | n
                 />
               </div>
             )}
-            <RadioGroupField name="poRequired" legend="Purchase order number required" options={YES_NO} className="sm:max-w-md" required />
+            <RadioGroupField name="poRequired" legend="Purchase order number required?" options={YES_NO} className="sm:max-w-md" required />
             {values.poRequired === "Yes" && (
               <TextAreaField name="authorizedBuyers" label="Name(s) authorized to order" rows={2} required />
             )}
             <fieldset>
-              <legend className="text-base font-bold text-deep-navy">Annual surfacings (number of courts)</legend>
+              <legend>
+                <span className="block text-base font-bold text-deep-navy">Annual Projects</span>
+                <span className="block text-base font-semibold text-charcoal">
+                  Number of courts <span className="ml-0.5 text-sm font-normal text-steel-blue">(optional)</span>
+                </span>
+              </legend>
               <div className="mt-3 grid grid-cols-2 gap-5 sm:grid-cols-4">
                 {COURT_TYPES.map((type) => (
-                  <TextField key={type} name={`courts.${type}`} label={type} inputMode="numeric" autoComplete="off" placeholder="0" />
+                  <TextField key={type} name={`courts.${type}`} label={type} hideOptional inputMode="numeric" autoComplete="off" placeholder="0" />
                 ))}
               </div>
             </fieldset>
@@ -363,7 +368,10 @@ export function CreditForm({ turnstileSiteKey }: { turnstileSiteKey?: string | n
               <TextField name="bankName" label="Name of bank" autoComplete="off" required />
               <TextField name="bankOfficer" label="Bank officer" autoComplete="off" />
             </div>
-            <TextField name="bankAddress" label="Bank address" autoComplete="off" required />
+            <AddressFields
+              label="Bank address"
+              names={{ address: "bankAddress", city: "bankCity", state: "bankState", zip: "bankZip" }}
+            />
             <div className="grid gap-5 sm:grid-cols-2">
               <TextField name="bankPhone" label="Bank phone" type="tel" inputMode="tel" placeholder="(555) 555-5555" autoComplete="off" required />
               <TextField name="bankFax" label="Bank fax" type="tel" inputMode="tel" placeholder="(555) 555-5555" autoComplete="off" />
@@ -383,7 +391,15 @@ export function CreditForm({ turnstileSiteKey }: { turnstileSiteKey?: string | n
               <fieldset key={n} className="space-y-5 border-t border-light-blue-gray/70 pt-6 first:border-t-0 first:pt-0">
                 <legend className="float-left mb-4 w-full text-base font-bold text-deep-navy">Reference {n}</legend>
                 <TextField name={`reference${n}.name`} label="Company name" autoComplete="off" className="clear-both" required />
-                <TextField name={`reference${n}.address`} label="Address" autoComplete="off" required />
+                <AddressFields
+                  label="Address"
+                  names={{
+                    address: `reference${n}.address`,
+                    city: `reference${n}.city`,
+                    state: `reference${n}.state`,
+                    zip: `reference${n}.zip`,
+                  }}
+                />
                 <div className="grid gap-5 sm:grid-cols-2">
                   <TextField name={`reference${n}.phone`} label="Phone" type="tel" inputMode="tel" placeholder="(555) 555-5555" autoComplete="off" required />
                   <TextField name={`reference${n}.fax`} label="Fax" type="tel" inputMode="tel" placeholder="(555) 555-5555" autoComplete="off" />
@@ -565,6 +581,26 @@ function LegalText({ title, paragraphs }: { title: string; paragraphs: string[] 
         ))}
       </div>
     </div>
+  );
+}
+
+/** Street address, city, state and ZIP for someone other than the applicant (no autofill). */
+function AddressFields({
+  label,
+  names,
+}: {
+  label: string;
+  names: Record<"address" | "city" | "state" | "zip", Path<CreditFormValues>>;
+}) {
+  return (
+    <>
+      <TextField name={names.address} label={label} autoComplete="off" required />
+      <div className="grid grid-cols-[minmax(0,1fr)_7.5rem] gap-x-3 gap-y-5 sm:grid-cols-[minmax(0,1fr)_12rem_9rem] sm:gap-x-5">
+        <TextField name={names.city} label="City" autoComplete="off" className="col-span-2 sm:col-span-1" required />
+        <SelectField name={names.state} label="State" placeholder="Select…" options={stateOptions} autoComplete="off" required />
+        <TextField name={names.zip} label="ZIP" inputMode="numeric" autoComplete="off" placeholder="12345" required />
+      </div>
+    </>
   );
 }
 

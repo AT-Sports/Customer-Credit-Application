@@ -5,8 +5,11 @@
 export const MAX_FILES = 10;
 export const MAX_FILE_BYTES = 25 * 1024 * 1024;
 
-/** Added to uploaded names so the credit team can tell them from the application PDF. */
-export const TAX_FILE_PREFIX = "Tax Exempt Form - ";
+/**
+ * Start of every uploaded file's name. A company folder can hold several applications,
+ * so the reference number ties each tax form to its own.
+ */
+export const taxFilePrefix = (submissionId: string) => `Tax Exempt Form - ${submissionId} - `;
 
 export type AttachmentKind = "image" | "document";
 

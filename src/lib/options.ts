@@ -1,12 +1,12 @@
 /** Fixed choice lists, taken from the AT Sports Credit Application PDF. */
 
 export const ORGANIZATION_TYPES = ["Corporation", "Sole Proprietorship", "Partnership", "Government Agency", "LLC"] as const;
-export const TAX_STATUSES = ["Taxable", "Non-Taxable"] as const;
+export const TAX_STATUSES = ["Taxable", "Tax Exempt"] as const;
 export const YES_NO = ["Yes", "No"] as const;
 export const COURT_TYPES = ["Tennis", "Pickleball", "Basketball", "Other"] as const;
 export type CourtType = (typeof COURT_TYPES)[number];
 
-export const TAX_NOTE = "If tax exempt, provide state tax exempt form with application.";
+export const TAX_NOTE = "If tax exempt, provide state tax exempt forms with application.";
 export const PAYMENT_TERMS = "Net 30";
 export const REVIEW_TIME = "Applications are typically reviewed within 3–5 business days.";
 export const COMPANY_ADDRESS = "189 Etowah Industrial Court, Canton, GA 30114";

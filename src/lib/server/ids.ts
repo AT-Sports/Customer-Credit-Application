@@ -11,4 +11,3 @@ export function newSubmissionId(now: Date): string {
   return `CR-${isoDateInNewYork(now).replace(/-/g, "")}-${suffix}`;
 }
 
-export const shortIdOf = (submissionId: string) => submissionId.slice(-4);

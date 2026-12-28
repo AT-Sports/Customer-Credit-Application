@@ -2,7 +2,6 @@ import "server-only";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { renderToBuffer } from "@react-pdf/renderer";
-import { isoDateInNewYork } from "@/lib/format";
 import { sanitizeName } from "@/lib/names";
 import { CreditApplicationPdf, type CreditApplicationPdfProps } from "./CreditApplicationPdf";
 
@@ -21,7 +20,12 @@ export async function renderCreditApplicationPdf(props: Omit<CreditApplicationPd
   return renderToBuffer(<CreditApplicationPdf {...props} logo={logo} />);
 }
 
-/** e.g. "Credit Application - Acme Courts - 2026-09-22.pdf" */
-export function creditApplicationFileName(company: string, submittedAt: Date): string {
-  return `Credit Application - ${sanitizeName(company, 80)} - ${isoDateInNewYork(submittedAt)}.pdf`;
+/** e.g. "Credit Application - Acme Courts - CR-20260922-7K3Q.pdf" */
+export function creditApplicationFileName(company: string, submissionId: string): string {
+  return `Credit Application - ${sanitizeName(company, 80)} - ${submissionId}.pdf`;
+}
+
+/** True for the application PDF saved under this reference number. */
+export function isApplicationPdf(fileName: string, submissionId: string): boolean {
+  return fileName.startsWith("Credit Application - ") && fileName.includes(` - ${submissionId}`);
 }

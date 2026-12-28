@@ -71,6 +71,8 @@ type TextFieldProps = {
   className?: string;
   min?: number | string;
   max?: number | string;
+  /** Leave out the “(optional)” tag when the group heading already says it. */
+  hideOptional?: boolean;
 };
 
 export function TextField({
@@ -85,6 +87,7 @@ export function TextField({
   className,
   min,
   max,
+  hideOptional,
 }: TextFieldProps) {
   const { register } = useFormContext<CreditFormValues>();
   const id = useId();
@@ -93,7 +96,7 @@ export function TextField({
     <div className={className}>
       <label htmlFor={id} className="block text-base font-semibold text-charcoal">
         {label}
-        <RequiredMark required={required} />
+        {(required || !hideOptional) && <RequiredMark required={required} />}
       </label>
       <HintText id={`${id}-hint`}>{hint}</HintText>
       <input
@@ -117,7 +120,7 @@ export function TextField({
   );
 }
 
-type TextAreaFieldProps = Omit<TextFieldProps, "type" | "inputMode" | "min" | "max"> & {
+type TextAreaFieldProps = Omit<TextFieldProps, "type" | "inputMode" | "min" | "max" | "hideOptional"> & {
   rows?: number;
   footer?: ReactNode;
 };

@@ -28,7 +28,6 @@ export const SECTIONS: SectionMeta[] = [
     number: 2,
     title: "Tax Status & Ordering",
     short: "Tax & Orders",
-    description: "Your sales tax status, purchase order rules and the credit you need.",
     fields: ["taxStatus", "taxFileCount", "poRequired", "authorizedBuyers", "courts", "creditAmount"],
   },
   {
@@ -36,8 +35,7 @@ export const SECTIONS: SectionMeta[] = [
     number: 3,
     title: "Banking Information",
     short: "Bank",
-    description: "The bank we can contact as a credit reference.",
-    fields: ["bankName", "bankAddress", "bankPhone", "bankFax", "bankAccount", "bankOfficer"],
+    fields: ["bankName", "bankAddress", "bankCity", "bankState", "bankZip", "bankPhone", "bankFax", "bankAccount", "bankOfficer"],
   },
   {
     id: "references",
