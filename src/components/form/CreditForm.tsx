@@ -48,7 +48,7 @@ const stateOptions = US_STATES.map((s) => ({ value: s.code, label: s.name }));
 const section = (id: string) => SECTIONS.find((s) => s.id === id)!;
 const stepIndex = (id: string) => SECTIONS.findIndex((s) => s.id === id);
 
-const STEP_KEY = "atsports-credit-application:step:v1";
+const STEP_KEY = "atsports-credit-application:step:v2";
 const NO_FILES: PickedFile[] = [];
 const FIELD_SELECTOR = "input[name], select[name], textarea[name], [data-field]";
 
@@ -207,7 +207,7 @@ export function CreditForm({ turnstileSiteKey }: { turnstileSiteKey?: string | n
     if (first !== -1) showStep(first, "error");
   };
 
-  // Enter / Next on steps 1–5 advances; only the last step actually submits.
+  // Enter / Next on earlier steps advances; only the last step actually submits.
   const onFormSubmit = (e: FormEvent<HTMLFormElement>) => {
     if (step < LAST_STEP) {
       e.preventDefault();
@@ -321,23 +321,24 @@ export function CreditForm({ turnstileSiteKey }: { turnstileSiteKey?: string | n
               <TextField name="phone" label="Company phone" type="tel" inputMode="tel" placeholder="(555) 555-5555" autoComplete="tel" required />
               <TextField name="fax" label="Company fax" type="tel" inputMode="tel" placeholder="(555) 555-5555" autoComplete="off" />
             </div>
-          </SectionCard>
-          <SectionCard section={section("organization")} hidden={step !== stepIndex("organization")}>
-            <RadioGroupField name="organizationType" legend="Organization type" options={ORGANIZATION_TYPES} columns={3} stack required />
-            <div className="grid items-end gap-5 sm:grid-cols-3">
-              <TextField name="ein" label="Federal Tax ID" hint="Not a Social Security number." inputMode="numeric" autoComplete="off" placeholder="12-3456789" required />
-              <TextField name="duns" label="DUNS number" inputMode="numeric" autoComplete="off" />
-              <TextField name="yearEstablished" label="Year established" inputMode="numeric" autoComplete="off" placeholder="YYYY" required />
-            </div>
-            <fieldset className="space-y-5">
-              <legend className="text-base font-bold text-deep-navy">Owners, partners or officers</legend>
-              <div className="grid gap-5 sm:grid-cols-2">
-                <TextField name="owner1.name" label="Name" autoComplete="off" required />
-                <TextField name="owner1.title" label="Title" autoComplete="off" required />
-                <TextField name="owner2.name" label="Second name" autoComplete="off" />
-                <TextField name="owner2.title" label="Second title" autoComplete="off" />
+            <div className="space-y-6 border-t border-light-blue-gray pt-6">
+              <h3 className="text-lg font-bold text-charcoal">Organization details</h3>
+              <RadioGroupField name="organizationType" legend="Organization type" options={ORGANIZATION_TYPES} columns={3} stack required />
+              <div className="grid items-end gap-5 sm:grid-cols-3">
+                <TextField name="ein" label="Federal Tax ID" hint="Not a Social Security number." inputMode="numeric" autoComplete="off" placeholder="12-3456789" required />
+                <TextField name="duns" label="DUNS number" inputMode="numeric" autoComplete="off" />
+                <TextField name="yearEstablished" label="Year established" inputMode="numeric" autoComplete="off" placeholder="YYYY" required />
               </div>
-            </fieldset>
+              <fieldset className="space-y-5">
+                <legend className="text-base font-bold text-deep-navy">Owners, partners or officers</legend>
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <TextField name="owner1.name" label="Name" autoComplete="off" required />
+                  <TextField name="owner1.title" label="Title" autoComplete="off" required />
+                  <TextField name="owner2.name" label="Second name" autoComplete="off" />
+                  <TextField name="owner2.title" label="Second title" autoComplete="off" />
+                </div>
+              </fieldset>
+            </div>
           </SectionCard>
           <SectionCard section={section("tax")} hidden={step !== stepIndex("tax")}>
             <RadioGroupField name="taxStatus" legend="Tax status" hint={TAX_NOTE} options={TAX_STATUSES} className="sm:max-w-md" required />

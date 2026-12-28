@@ -7,7 +7,7 @@ export type StepStatus = { complete: boolean; errorCount: number };
 type State = "active" | "complete" | "error" | "upcoming";
 
 /**
- * Six-step progress indicator. Desktop/tablet: numbered circles joined by thin
+ * Five-step progress indicator. Desktop/tablet: numbered circles joined by thin
  * lines. Phones: "Step X of 6", the step title, and a thin progress bar.
  */
 export function StepProgress({
@@ -33,7 +33,7 @@ export function StepProgress({
   return (
     <nav aria-label="Application progress">
       {/* Tablet and up */}
-      <ol className="hidden grid-cols-6 sm:grid">
+      <ol className="hidden grid-cols-5 sm:grid">
         {steps.map((step, i) => {
           const state = stateOf(i);
           return (

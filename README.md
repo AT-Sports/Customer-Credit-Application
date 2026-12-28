@@ -1,6 +1,6 @@
 # AT Sports Credit Application
 
-Online version of the AT Sports Credit Application PDF. Applicants fill in six steps, upload their state tax exempt form if they are Non-Taxable, sign on screen and submit. Each submission:
+Online version of the AT Sports Credit Application PDF. Applicants fill in five steps, upload their state tax exempt form if they are Non-Taxable, sign on screen and submit. Each submission:
 
 1. saves the signed PDF and any tax exempt files to Dropbox, in a folder named after the company, and
 2. emails **credit@atsports.com** a short summary with a link to that folder.

@@ -18,20 +18,15 @@ export const SECTIONS: SectionMeta[] = [
     number: 1,
     title: "Company Information",
     short: "Company",
-    description: "Tell us about the company applying for credit.",
-    fields: ["company", "tradeNames", "street", "poBox", "city", "state", "zip", "contactName", "phone", "fax", "email"],
-  },
-  {
-    id: "organization",
-    number: 2,
-    title: "Organization Details",
-    short: "Organization",
-    description: "How the business is set up and who owns or runs it.",
-    fields: ["organizationType", "ein", "duns", "yearEstablished", "owner1", "owner2"],
+    description: "Tell us about the company applying for credit and who owns or runs it.",
+    fields: [
+      "company", "tradeNames", "street", "poBox", "city", "state", "zip", "contactName", "phone", "fax", "email",
+      "organizationType", "ein", "duns", "yearEstablished", "owner1", "owner2",
+    ],
   },
   {
     id: "tax",
-    number: 3,
+    number: 2,
     title: "Tax Status & Ordering",
     short: "Tax & Orders",
     description: "Your sales tax status, purchase order rules and the credit you need.",
@@ -39,7 +34,7 @@ export const SECTIONS: SectionMeta[] = [
   },
   {
     id: "bank",
-    number: 4,
+    number: 3,
     title: "Banking Information",
     short: "Bank",
     description: "The bank we can contact as a credit reference.",
@@ -47,7 +42,7 @@ export const SECTIONS: SectionMeta[] = [
   },
   {
     id: "references",
-    number: 5,
+    number: 4,
     title: "Trade References",
     short: "References",
     description: "Three suppliers or vendors you buy from on account.",
@@ -55,7 +50,7 @@ export const SECTIONS: SectionMeta[] = [
   },
   {
     id: "agreement",
-    number: 6,
+    number: 5,
     title: "Agreement & Signature",
     short: "Sign",
     description: "Read the terms, then sign. An authorized officer, owner or manager member must sign.",

@@ -298,9 +298,6 @@ export function CreditApplicationPdf({ data, submissionId, submittedAt, attachme
             <Field label="Phone" value={data.phone} width="50%" />
             <Field label="Fax" value={data.fax} width="50%" />
           </Row>
-        </Section>
-
-        <Section number={2} title="Organization Details">
           <Choices label="Organization type" options={ORGANIZATION_TYPES} selected={data.organizationType} />
           <View style={{ marginTop: 7 }}>
             <Row>
@@ -319,7 +316,7 @@ export function CreditApplicationPdf({ data, submissionId, submittedAt, attachme
           </View>
         </Section>
 
-        <Section number={3} title="Tax Status and Ordering">
+        <Section number={2} title="Tax Status and Ordering">
           <Choices label="Tax status" options={TAX_STATUSES} selected={data.taxStatus} />
           {attachments.length > 0 && (
             <View style={s.choiceRow}>
@@ -351,7 +348,7 @@ export function CreditApplicationPdf({ data, submissionId, submittedAt, attachme
         </Section>
 
         <View wrap={false}>
-        <Section number={4} title="Banking Information">
+        <Section number={3} title="Banking Information">
           <Row>
             <Field label="Name of bank" value={data.bankName} width="50%" />
             <Field label="Address" value={data.bankAddress} width="50%" />
@@ -367,7 +364,7 @@ export function CreditApplicationPdf({ data, submissionId, submittedAt, attachme
         </Section>
         </View>
 
-        <Section number={5} title="Trade References">
+        <Section number={4} title="Trade References">
           {[data.reference1, data.reference2, data.reference3].map((r, i) => (
             <View key={i} wrap={false} style={{ marginBottom: 4 }}>
               <Row>
@@ -382,7 +379,7 @@ export function CreditApplicationPdf({ data, submissionId, submittedAt, attachme
           ))}
         </Section>
 
-        <Section number={6} title="Open Account Agreement">
+        <Section number={5} title="Open Account Agreement">
           <Text style={s.detailTitle}>Credit terms and payment policy</Text>
           <View style={legal}>
             {PAYMENT_POLICY.map((p) => (
@@ -408,7 +405,7 @@ export function CreditApplicationPdf({ data, submissionId, submittedAt, attachme
         </Section>
 
         {data.addGuaranty && (
-          <Section number={7} title="Personal Guaranty">
+          <Section number={6} title="Personal Guaranty">
             <Text style={legal}>{GUARANTY_TEXT}</Text>
             <SignatureBlock heading="Guarantor" signer={data.guarantor1} date={signedOn} />
             {data.hasGuarantor2 && <SignatureBlock heading="Second guarantor" signer={data.guarantor2} date={signedOn} />}
