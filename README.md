@@ -44,7 +44,7 @@ Redeploy after changing any of these.
 
 ## Changing the form
 
-- Agreement, guaranty and payment policy wording: `src/lib/agreement.ts` (word for word from the PDF, apart from the payment policy layout)
+- Agreement, guaranty and payment policy wording: `src/lib/agreement.ts` 
 - Choices and contact details: `src/lib/options.ts`
 - What is required: `src/lib/schema.ts`
 
