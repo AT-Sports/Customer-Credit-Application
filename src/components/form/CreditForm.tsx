@@ -237,7 +237,7 @@ export function CreditForm({ turnstileSiteKey }: { turnstileSiteKey?: string | n
         {/* Intro */}
         <div id="form-intro" className="flex items-start justify-between gap-4">
           <div className="min-w-0">
-            <h1 className="text-2xl font-bold tracking-tight text-charcoal sm:text-[1.75rem] sm:leading-9">
+            <h1 className="text-2xl font-bold uppercase tracking-tight text-charcoal sm:text-[1.75rem] sm:leading-9">
               Credit Application
             </h1>
             <p className="mt-1 text-base text-steel-blue">
@@ -440,7 +440,7 @@ export function CreditForm({ turnstileSiteKey }: { turnstileSiteKey?: string | n
                   <LegalText title="Guaranty terms" paragraphs={[GUARANTY_TEXT]} />
                   <SignerFields name="guarantor1" heading="Guarantor" />
                   <p className="text-sm text-steel-blue">
-                    Please don’t enter a Social Security number anywhere on this form. If we need it, our credit team will call you.
+                    Please don’t enter a Social Security number anywhere on this form. If we need it, our finance team will call you.
                   </p>
                   <CheckboxField name="hasGuarantor2" label="Add a second guarantor" />
                   {values.hasGuarantor2 && <SignerFields name="guarantor2" heading="Second guarantor" />}

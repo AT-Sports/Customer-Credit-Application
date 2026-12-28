@@ -16,7 +16,7 @@ export default function Home() {
       <header className="bg-charcoal">
         <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4 sm:px-6">
           <Image src="/at-sports-logo-white.png" alt="AT Sports" width={51} height={34} priority style={{ height: 34, width: "auto" }} />
-          <span className="text-xs font-semibold uppercase tracking-[0.14em] text-off-white/75">Credit Department</span>
+          <span className="text-xs font-semibold uppercase tracking-[0.14em] text-off-white/75">Finance Department</span>
         </div>
       </header>
 
